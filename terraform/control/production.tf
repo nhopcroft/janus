@@ -119,7 +119,16 @@ locals {
       space        = spacelift_space.production.id
       branch      = "main"
       enabled      = true
-    }
+    },
+    {
+      name         = "prz378-web"
+      description  = "web for prz378.com"
+      project_root = "terraform/stacks/web"
+      id           = "prz378-web"
+      space        = spacelift_space.production.id
+      branch      = "main"
+      enabled      = true
+    },
   ]
 }
 
