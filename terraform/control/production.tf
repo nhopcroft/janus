@@ -194,10 +194,16 @@ resource "spacelift_stack_dependency" "prz378_cognito_domain" {
   depends_on_stack_id = spacelift_stack.children["prz378"].id
 }
 
-resource "spacelift_stack_dependency" "prz378_cognito" {
+resource "spacelift_stack_dependency" "prz378_cognito_email" {
   count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-cognito"] == [true] ? 1 : 0
   stack_id            = spacelift_stack.children["prz378-cognito"].id
   depends_on_stack_id = spacelift_stack.children["prz378-email"].id
+}
+
+resource "spacelift_stack_dependency" "prz378_web_domain" {
+  count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-web"] == [true] ? 1 : 0
+  stack_id            = spacelift_stack.children["prz378-web"].id
+  depends_on_stack_id = spacelift_stack.children["prz378"].id
 }
 
 resource "spacelift_stack_dependency" "notetaking_dns" {
@@ -258,9 +264,16 @@ resource "spacelift_stack_dependency_reference" "prz378_cognito_short_name" {
 
 resource "spacelift_stack_dependency_reference" "prz378_cognito_email_domain" {
   count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-cognito"] == [true] ? 1 : 0
-  stack_dependency_id = spacelift_stack_dependency.prz378_cognito[0].id
+  stack_dependency_id = spacelift_stack_dependency.prz378_cognito_email[0].id
   output_name         = "TF_VAR_ses_domain_identity"
   input_name          = "TF_VAR_ses_domain_identity"
+}
+
+resource "spacelift_stack_dependency_reference" "prz378_web_short_name" {
+  count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-web"] == [true] ? 1 : 0
+  stack_dependency_id = spacelift_stack_dependency.prz378_web_domain[0].id
+  output_name         = "TF_VAR_short_name"
+  input_name          = "TF_VAR_short_name"
 }
 
 resource "spacelift_stack_dependency_reference" "notetaking_dns_domain" {

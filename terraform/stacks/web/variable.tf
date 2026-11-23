@@ -14,15 +14,6 @@ variable "short_name" {
     description = "Domain short name"
 }
 
-variable "ses_domain_identity" {
-    type        = string
-    description = "SES Domain identity to use"
-}
-
-data "aws_ses_domain_identity" "email" {
-    domain = var.ses_domain_identity
-}
-
 locals {
   tags = {
     ProvisionedBy = "Terraform"
