@@ -122,9 +122,18 @@ locals {
     },
     {
       name         = "prz378-web"
-      description  = "web for prz378.com"
+      description  = "web hosting for prz378.com"
       project_root = "terraform/stacks/web"
       id           = "prz378-web"
+      space        = spacelift_space.production.id
+      branch      = "main"
+      enabled      = true
+    },
+    {
+      name         = "prz378-website"
+      description  = "website for prz378.com"
+      project_root = "terraform/webite/prz378.com"
+      id           = "prz378-website"
       space        = spacelift_space.production.id
       branch      = "main"
       enabled      = true
