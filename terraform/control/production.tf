@@ -132,7 +132,7 @@ locals {
     {
       name         = "prz378-website"
       description  = "website for prz378.com"
-      project_root = "terraform/webite/prz378.com"
+      project_root = "terraform/website/prz378.com"
       id           = "prz378-website"
       space        = spacelift_space.production.id
       branch      = "main"
