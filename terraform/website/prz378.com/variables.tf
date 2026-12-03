@@ -23,4 +23,5 @@ locals {
     Stack         = "website/prz378.com"
     Service       = "infrastructure"
   }
+  suffix = length(var.deployment_environment) > 0 ? "-${var.deployment_environment}" : ""
 }
