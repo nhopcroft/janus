@@ -5,7 +5,7 @@ resource "aws_s3_bucket" "prz378" {
 
 resource "aws_s3_object" "index" {
   bucket        = aws_s3_bucket.prz378.id
-  key           = "index${local.suffix}.html"
+  key           = "index.html"
   source        = "files/index.html"
   etag          = filemd5("files/index.html")
   content_type  = "text/html; charset=utf-8"
