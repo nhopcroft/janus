@@ -21,4 +21,5 @@ locals {
         Service = "infrastructure"
     }
     suffix = var.deployment_environment == "prod" ? "" : "-${var.deployment_environment}"
+    domain_name = "prz378.com"
 }
