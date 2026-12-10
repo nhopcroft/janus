@@ -22,7 +22,6 @@ variable "cloudfront_cert_arn" {
 data "aws_acm_certificate" "prz378" {
   count = var.cloudfront_cert_arn != "" ? 1 : 0
   domain = var.domain
-  region = "us-east-1"
 }
 
 locals {
