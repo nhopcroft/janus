@@ -19,7 +19,7 @@ variable "cloudfront_cert_arn" {
   default = ""
 }
 
-data "aws_acm_certificate" "prz378" {
+data "aws_acm_certificate" "certificate" {
   count = var.cloudfront_cert_arn != "" ? 1 : 0
   domain = var.domain
   most_recent = true
