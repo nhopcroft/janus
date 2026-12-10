@@ -13,18 +13,6 @@ variable "domain" {
   default = "prz378.com"
 }
 
-variable "cloudfront_cert_arn" {
-  type = string
-  description = "ARN of certificate for domain"
-  default = ""
-}
-
-data "aws_acm_certificate" "certificate" {
-  count = var.cloudfront_cert_arn != "" ? 1 : 0
-  domain = var.domain
-  most_recent = true
-}
-
 locals {
   tags = {
     ProvisionedBy = "Terraform"
