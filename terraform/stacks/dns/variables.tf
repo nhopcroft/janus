@@ -16,10 +16,13 @@ variable "domain" {
 variable "cloudfront_cert_arn" {
   type = string
   description = "ARN of certificate for domain"
+  default = ""
 }
 
 data "aws_acm_certificate" "prz378" {
-  domain = var.cloudfront_cert_arn
+  count = var.cloudfront_cert_arn != "" ? 1 : 0
+  domain = var.domain
+  region = "us-east-1"
 }
 
 locals {
