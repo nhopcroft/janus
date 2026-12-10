@@ -256,13 +256,6 @@ resource "spacelift_stack_dependency_reference" "prz378_dns_domain" {
   input_name          = "TF_VAR_domain"
 }
 
-resource "spacelift_stack_dependency_reference" "prz378_dns_certificate" {
-  count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-dns"] == [true] ? 1 : 0
-  stack_dependency_id = spacelift_stack_dependency.prz378_dns[0].id
-  output_name         = "TF_VAR_cloudfront_cert_arn"
-  input_name          = "TF_VAR_cloudfront_cert_arn"
-}
-
 resource "spacelift_stack_dependency_reference" "prz378_email_domain" {
   count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-email"] == [true] ? 1 : 0
   stack_dependency_id = spacelift_stack_dependency.prz378_email[0].id
