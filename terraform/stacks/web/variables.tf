@@ -42,4 +42,5 @@ locals {
     Stack         = "web"
     Service       = "infrastructure"
   }
+  suffix = var.deployment_environment == "prod" ? "" : "-${var.deployment_environment}"
 }
