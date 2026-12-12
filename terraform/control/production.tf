@@ -221,6 +221,12 @@ resource "spacelift_stack_dependency" "prz378_website_domain" {
   depends_on_stack_id = spacelift_stack.children["prz378"].id
 }
 
+resource "spacelift_stack_dependency" "prz378_web_website" {
+  count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-web"] == [true] ? 1 : 0
+  stack_id            = spacelift_stack.children["prz378-web"].id
+  depends_on_stack_id = spacelift_stack.children["prz378-website"].id
+}
+
 resource "spacelift_stack_dependency" "notetaking_dns" {
   count               = [for stack in local.production_stacks : stack.enabled if stack.name == "notetaking-ninja-dns"] == [true] ? 1 : 0
   stack_id            = spacelift_stack.children["notetaking-ninja-dns"].id
@@ -291,11 +297,25 @@ resource "spacelift_stack_dependency_reference" "prz378_web_short_name" {
   input_name          = "TF_VAR_short_name"
 }
 
+resource "spacelift_stack_dependency_reference" "prz378_web_name" {
+  count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-web"] == [true] ? 1 : 0
+  stack_dependency_id = spacelift_stack_dependency.prz378_web_domain[0].id
+  output_name         = "TF_VAR_domain"
+  input_name          = "TF_VAR_domain_name"
+}
+
 resource "spacelift_stack_dependency_reference" "prz378_website_short_name" {
   count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-web"] == [true] ? 1 : 0
   stack_dependency_id = spacelift_stack_dependency.prz378_website_domain[0].id
   output_name         = "TF_VAR_short_name"
   input_name          = "TF_VAR_short_name"
+}
+
+resource "spacelift_stack_dependency_reference" "prz378_website_bucket" {
+  count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-web"] == [true] ? 1 : 0
+  stack_dependency_id = spacelift_stack_dependency.prz378_web_website[0].id
+  output_name         = "TF_VAR_website_bucket"
+  input_name          = "TF_VAR_website_bucket"
 }
 
 resource "spacelift_stack_dependency_reference" "notetaking_dns_domain" {
