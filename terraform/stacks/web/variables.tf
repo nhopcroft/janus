@@ -29,6 +29,10 @@ variable "cloudfront_cert_arn" {
   description = "Bucket containing website files"
 }
 
+variable "zone_id" {
+  type = string
+}
+
 data "aws_s3_bucket" "website_bucket" {
   bucket = var.website_bucket
 }
