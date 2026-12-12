@@ -9,18 +9,18 @@ resource "aws_cloudfront_origin_access_control" "site" {
 
 resource "aws_cloudfront_distribution" "site" {
   enabled             = true
-  comment             = "${short_name} Web Interface (${var.deployment_environment})"
+  comment             = "${var.short_name} Web Interface (${var.deployment_environment})"
   default_root_object = "index${local.suffix}.html"
   price_class         = "PriceClass_100"
 
   origin {
-    domain_name              = data.aws_s3_bucket.site.bucket_regional_domain_name
-    origin_id                = "${short_name}-web-s3"
+    domain_name              = data.aws_s3_bucket.website_bucket.bucket_regional_domain_name
+    origin_id                = "${var.short_name}-web-s3"
     origin_access_control_id = aws_cloudfront_origin_access_control.site.id
   }
 
   default_cache_behavior {
-    target_origin_id       = "${short_name}-web-s3"
+    target_origin_id       = "${var.short_name}-web-s3"
     viewer_protocol_policy = "redirect-to-https"
     allowed_methods        = ["GET", "HEAD"]
     cached_methods         = ["GET", "HEAD"]
@@ -46,7 +46,7 @@ resource "aws_cloudfront_distribution" "site" {
 
   origin {
     domain_name = var.domain_name
-    origin_id   = "${short_name}-api"
+    origin_id   = "${var.short_name}-api"
 
     custom_origin_config {
       http_port              = 80
@@ -58,7 +58,7 @@ resource "aws_cloudfront_distribution" "site" {
 
   ordered_cache_behavior {
     path_pattern           = "/api/*"
-    target_origin_id       = "${short_name}-api"
+    target_origin_id       = "${var.short_name}-api"
     viewer_protocol_policy = "https-only"
     allowed_methods        = ["GET", "HEAD", "OPTIONS", "PUT", "PATCH", "POST", "DELETE"]
     cached_methods         = ["GET", "HEAD"]
