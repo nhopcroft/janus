@@ -99,3 +99,16 @@ resource "aws_cloudfront_distribution" "site" {
 
   tags = local.tags
 }
+
+resource "aws_route53_record" "cloudfront" {
+  for_each = aws_cloudfront_distribution.site.aliases
+  zone_id  = var.zone_id
+  name     = each.value
+  type     = "A"
+
+  alias {
+    name                   = aws_cloudfront_distribution.site.domain_name
+    zone_id                = aws_cloudfront_distribution.site.hosted_zone_id
+    evaluate_target_health = false
+  }
+}
