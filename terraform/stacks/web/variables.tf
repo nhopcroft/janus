@@ -10,8 +10,27 @@ variable "deployment_environment" {
 }
 
 variable "short_name" {
-    type        = string
-    description = "Domain short name"
+  type        = string
+  description = "Domain short name"
+}
+
+variable "domain_name" {
+  type        = string
+  description = "Domain name"
+}
+
+variable "website_bucket" {
+  type        = string
+  description = "Bucket containing website files"
+}
+
+variable "cloudfront_cert_arn" {
+  type        = string
+  description = "Bucket containing website files"
+}
+
+data "aws_s3_bucket" "website_bucket" {
+  name = var.website_bucket
 }
 
 locals {
