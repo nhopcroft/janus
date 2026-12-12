@@ -4,8 +4,9 @@ resource "aws_route53_zone" "domain" {
 }
 
 resource "aws_acm_certificate" "certificate" {
-    domain_name = var.domain
-    validation_method = "DNS"
+  region = "us-east-1"
+  domain_name = var.domain
+  validation_method = "DNS"
 }
 
 resource "aws_route53_record" "domain" {
