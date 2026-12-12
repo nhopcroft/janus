@@ -27,6 +27,7 @@ resource "aws_route53_record" "domain" {
 }
 
 resource "aws_acm_certificate_validation" "certificate" {
+  region                  = "us-east-1"
   certificate_arn         = aws_acm_certificate.certificate.arn
   validation_record_fqdns = [for record in aws_route53_record.domain : record.fqdn]
 }
