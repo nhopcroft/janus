@@ -30,7 +30,7 @@ variable "cloudfront_cert_arn" {
 }
 
 data "aws_s3_bucket" "website_bucket" {
-  name = var.website_bucket
+  bucket = var.website_bucket
 }
 
 locals {

@@ -1,7 +1,7 @@
 
 resource "aws_cloudfront_origin_access_control" "site" {
-  name                              = "${short_name}-web-${var.deployment_environment}"
-  description                       = "Private S3 access for the ${short_name} web page"
+  name                              = "${var.short_name}-web-${var.deployment_environment}"
+  description                       = "Private S3 access for the ${var.short_name} web page"
   origin_access_control_origin_type = "s3"
   signing_behavior                  = "always"
   signing_protocol                  = "sigv4"
