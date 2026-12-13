@@ -141,6 +141,6 @@ data "aws_iam_policy_document" "origin_bucket_policy" {
 }
 
 resource "aws_s3_bucket_policy" "b" {
-  bucket = aws_s3_bucket.website_bucket.bucket
+  bucket = var.website_bucket
   policy = data.aws_iam_policy_document.origin_bucket_policy.json
 }
