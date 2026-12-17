@@ -11,3 +11,12 @@ resource "aws_s3_object" "index" {
   content_type  = "text/html; charset=utf-8"
   cache_control = "no-cache, no-store, must-revalidate"
 }
+
+resource "aws_s3_object" "index" {
+  bucket        = aws_s3_bucket.prz378.id
+  key           = "styles.css"
+  source        = "files/styles.css"
+  etag          = filemd5("files/styles.css")
+  content_type  = "text/html; charset=utf-8"
+  cache_control = "no-cache, no-store, must-revalidate"
+}
