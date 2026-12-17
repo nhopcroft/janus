@@ -36,7 +36,7 @@ resource "aws_lambda_function" "authentication" {
   provider         = aws.edge
   function_name    = "web-auth-${var.deployment_environment}"
   description      = "Cognito authentication for the devops CloudFront site"
-  role             = var.web_auth_role_name
+  role             = data.aws_iam_role.web_auth.arn
   runtime          = "nodejs22.x"
   handler          = "index.handler"
   architectures    = ["x86_64"]

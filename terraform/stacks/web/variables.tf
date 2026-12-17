@@ -57,6 +57,10 @@ data "aws_s3_bucket" "website_bucket" {
   bucket = var.website_bucket
 }
 
+data "aws_iam_role" "web_auth" {
+  name = var.web_auth_role_name
+}
+
 locals {
   tags = {
     ProvisionedBy = "Terraform"
