@@ -9,6 +9,19 @@ provider "aws" {
   }
 }
 
+provider "aws" {
+  alias  = "edge"
+  region = "us-east-1"
+
+  default_tags {
+    tags = local.tags
+  }
+
+  ignore_tags {
+    keys = ["awsApplication"]
+  }
+}
+
 terraform {
   required_providers {
     aws = {
