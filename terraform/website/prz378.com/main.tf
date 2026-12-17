@@ -12,7 +12,7 @@ resource "aws_s3_object" "index" {
   cache_control = "no-cache, no-store, must-revalidate"
 }
 
-resource "aws_s3_object" "index" {
+resource "aws_s3_object" "stylesheet" {
   bucket        = aws_s3_bucket.prz378.id
   key           = "styles.css"
   source        = "files/styles.css"
