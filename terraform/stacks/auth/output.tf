@@ -27,6 +27,13 @@ output "TF_VAR_runners_role_arn" {
   description = "The ARN of the IAM role that the GitHub Actions runners should assume."
   sensitive   = true
 }
+
+output "TF_VAR_web_auth_role_arn" {
+  value       = aws_iam_role.web_auth.arn
+  description = "The ARN of the IAM role for web auth."
+  sensitive   = true
+}
+
 /*
 output "TF_VAR_runners_controlled_role_arn" {
   value       = aws_iam_role.runners_controlled.arn
