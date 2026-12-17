@@ -26,8 +26,9 @@ data "aws_iam_policy_document" "web_auth_logs_attach" {
     effect = "Allow"
     sid    = "AllowFlowLogsRolePass"
     actions = [
+      "iam:AttachRolePolicy",
+      "iam:GetRole",
       "iam:PassRole",
-      "iam:GetRole"
     ]
 
     resources = [aws_iam_role.web_auth.arn]
