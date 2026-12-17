@@ -17,7 +17,7 @@ data "archive_file" "authentication" {
   source {
     filename = "config.json"
     content = jsonencode({
-      site_url      = "https://${var.web_site_name}"
+      site_url      = "https://${var.domain_name}"
       region        = var.region
       user_pool_id  = var.cognito_user_pool_id
       client_id     = var.cognito_user_pool_client_id

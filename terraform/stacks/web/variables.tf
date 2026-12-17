@@ -33,6 +33,21 @@ variable "zone_id" {
   type = string
 }
 
+variable "cognito_user_pool_id" {
+  type = string
+  description = "User pool id"
+}
+
+variable "cognito_user_pool_client_id" {
+  type = string
+  description = "User pool client id"
+}
+
+variable "cognito_user_pool_domain" {
+  type = string
+  description = "User pool domain"
+}
+
 data "aws_s3_bucket" "website_bucket" {
   bucket = var.website_bucket
 }
