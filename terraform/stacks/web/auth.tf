@@ -28,7 +28,7 @@ data "archive_file" "authentication" {
 
 resource "aws_iam_role_policy_attachment" "authentication_logs" {
   provider   = aws.edge
-  role       = data.aws_iam_role.web_auth.name
+  role       = var.web_auth_role_name
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
 }
 
