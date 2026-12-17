@@ -227,6 +227,12 @@ resource "spacelift_stack_dependency" "prz378_website_domain" {
   depends_on_stack_id = spacelift_stack.children["prz378"].id
 }
 
+resource "spacelift_stack_dependency" "prz378_web_auth" {
+  count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-web"] == [true] ? 1 : 0
+  stack_id            = spacelift_stack.children["prz378-web"].id
+  depends_on_stack_id = spacelift_stack.auth.id
+}
+
 resource "spacelift_stack_dependency" "prz378_web_website" {
   count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-web"] == [true] ? 1 : 0
   stack_id            = spacelift_stack.children["prz378-web"].id
