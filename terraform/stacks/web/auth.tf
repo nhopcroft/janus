@@ -36,7 +36,7 @@ resource "aws_lambda_function" "authentication" {
   provider         = aws.edge
   function_name    = "web-auth-${var.deployment_environment}"
   description      = "Cognito authentication for the devops CloudFront site"
-  role             = data.aws_iam_role.web_auth.arn
+  role             = var.web_auth_role_name
   runtime          = "nodejs22.x"
   handler          = "index.handler"
   architectures    = ["x86_64"]
@@ -47,7 +47,6 @@ resource "aws_lambda_function" "authentication" {
   source_code_hash = data.archive_file.authentication.output_base64sha256
 
   depends_on = [
-    aws_iam_role_policy_attachment.authentication_logs,
-    aws_iam_role_policy_attachment.service_navigation
+    aws_iam_role_policy_attachment.authentication_logs
   ]
 }
