@@ -361,8 +361,8 @@ resource "spacelift_stack_dependency_reference" "prz378_website_user_pool_client
 resource "spacelift_stack_dependency_reference" "prz378_website_user_pool_domain" {
   count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-web"] == [true] ? 1 : 0
   stack_dependency_id = spacelift_stack_dependency.prz378_web_cognito[0].id
-  output_name         = "TF_VAR_cognito_user_pool_domain_id"
-  input_name          = "TF_VAR_cognito_user_pool_domain_id"
+  output_name         = "TF_VAR_cognito_user_pool_domain"
+  input_name          = "TF_VAR_cognito_user_pool_domain"
 }
 
 resource "spacelift_stack_dependency_reference" "notetaking_dns_domain" {

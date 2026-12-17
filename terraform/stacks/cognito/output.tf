@@ -9,7 +9,7 @@ output "TF_VAR_cognito_user_pool_client_id" {
   description = "User pool client id"
 }
 
-output "TF_VAR_cognito_user_pool_domain_id" {
-  value = aws_cognito_user_pool_domain.user_pool.id
+output "TF_VAR_cognito_user_pool_domain" {
+  value = aws_cognito_user_pool_domain.user_pool.domain
   description = "User pool domain"
 }
