@@ -233,6 +233,12 @@ resource "spacelift_stack_dependency" "prz378_web_website" {
   depends_on_stack_id = spacelift_stack.children["prz378-website"].id
 }
 
+resource "spacelift_stack_dependency" "prz378_web_cognito" {
+  count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-web"] == [true] ? 1 : 0
+  stack_id            = spacelift_stack.children["prz378-web"].id
+  depends_on_stack_id = spacelift_stack.children["prz378-cognito"].id
+}
+
 resource "spacelift_stack_dependency" "notetaking_dns" {
   count               = [for stack in local.production_stacks : stack.enabled if stack.name == "notetaking-ninja-dns"] == [true] ? 1 : 0
   stack_id            = spacelift_stack.children["notetaking-ninja-dns"].id
@@ -336,6 +342,27 @@ resource "spacelift_stack_dependency_reference" "prz378_website_bucket" {
   stack_dependency_id = spacelift_stack_dependency.prz378_web_website[0].id
   output_name         = "TF_VAR_website_bucket"
   input_name          = "TF_VAR_website_bucket"
+}
+
+resource "spacelift_stack_dependency_reference" "prz378_website_user_pool" {
+  count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-web"] == [true] ? 1 : 0
+  stack_dependency_id = spacelift_stack_dependency.prz378_web_cognito[0].id
+  output_name         = "TF_VAR_cognito_user_pool_id"
+  input_name          = "TF_VAR_cognito_user_pool_id"
+}
+
+resource "spacelift_stack_dependency_reference" "prz378_website_user_pool_client" {
+  count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-web"] == [true] ? 1 : 0
+  stack_dependency_id = spacelift_stack_dependency.prz378_web_cognito[0].id
+  output_name         = "TF_VAR_cognito_user_pool_client_id"
+  input_name          = "TF_VAR_cognito_user_pool_client_id"
+}
+
+resource "spacelift_stack_dependency_reference" "prz378_website_user_pool_domain" {
+  count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-web"] == [true] ? 1 : 0
+  stack_dependency_id = spacelift_stack_dependency.prz378_web_cognito[0].id
+  output_name         = "TF_VAR_cognito_user_pool_domain_id"
+  input_name          = "TF_VAR_cognito_user_pool_domain_id"
 }
 
 resource "spacelift_stack_dependency_reference" "notetaking_dns_domain" {
