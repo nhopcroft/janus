@@ -28,6 +28,7 @@ data "aws_iam_policy_document" "web_auth_logs_attach" {
     actions = [
       "iam:AttachRolePolicy",
       "iam:GetRole",
+      "iam:ListAttachedRolePolicies",
       "iam:PassRole",
     ]
 
