@@ -48,6 +48,11 @@ variable "cognito_user_pool_domain" {
   description = "User pool domain"
 }
 
+variable "web_auth_role_name" {
+  type = string
+  description = "Name of web auth role"
+}
+
 data "aws_s3_bucket" "website_bucket" {
   bucket = var.website_bucket
 }

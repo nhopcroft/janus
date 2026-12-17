@@ -371,6 +371,13 @@ resource "spacelift_stack_dependency_reference" "prz378_website_user_pool_domain
   input_name          = "TF_VAR_cognito_user_pool_domain"
 }
 
+resource "spacelift_stack_dependency_reference" "prz378_web_auth_role" {
+  count               = [for stack in local.production_stacks : stack.enabled if stack.name == "prz378-web"] == [true] ? 1 : 0
+  stack_dependency_id = spacelift_stack_dependency.prz378_web_auth[0].id
+  output_name         = "TF_VAR_web_auth_role_name"
+  input_name          = "TF_VAR_web_auth_role_name"
+}
+
 resource "spacelift_stack_dependency_reference" "notetaking_dns_domain" {
   count               = [for stack in local.production_stacks : stack.enabled if stack.name == "notetaking-ninja-dns"] == [true] ? 1 : 0
   stack_dependency_id = spacelift_stack_dependency.notetaking_dns[0].id

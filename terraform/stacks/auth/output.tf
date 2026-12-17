@@ -28,9 +28,9 @@ output "TF_VAR_runners_role_arn" {
   sensitive   = true
 }
 
-output "TF_VAR_web_auth_role_arn" {
-  value       = aws_iam_role.web_auth.arn
-  description = "The ARN of the IAM role for web auth."
+output "TF_VAR_web_auth_role_name" {
+  value       = aws_iam_role.web_auth.name
+  description = "The name of the IAM role for web auth."
   sensitive   = true
 }
 
