@@ -4,7 +4,10 @@ data "aws_iam_policy_document" "assume_role_web" {
 
     principals {
       type        = "Service"
-      identifiers = ["cloudfront.amazonaws.com"]
+      identifiers = [
+        "cloudfront.amazonaws.com",
+        "lambda.amazonaws.com"
+      ]
     }
 
     actions = ["sts:AssumeRole"]
