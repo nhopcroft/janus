@@ -37,11 +37,11 @@ resource "aws_cloudfront_distribution" "site" {
       }
     }
 
-    #lambda_function_association {
-    #  event_type   = "viewer-request"
-    #  lambda_arn   = aws_lambda_function.authentication.qualified_arn
-    #  include_body = false
-    #}
+    lambda_function_association {
+      event_type   = "viewer-request"
+      lambda_arn   = aws_lambda_function.authentication.qualified_arn
+      include_body = false
+    }
   }
 
   origin {
