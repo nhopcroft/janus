@@ -6,6 +6,7 @@ data "aws_iam_policy_document" "assume_role_web" {
       type        = "Service"
       identifiers = [
         "cloudfront.amazonaws.com",
+        "edgelambda.amazonaws.com",
         "lambda.amazonaws.com"
       ]
     }
