@@ -20,3 +20,13 @@ resource "aws_s3_object" "stylesheet" {
   content_type  = "text/html; charset=utf-8"
   cache_control = "no-cache, no-store, must-revalidate"
 }
+
+
+resource "aws_s3_object" "icon" {
+  bucket        = aws_s3_bucket.prz378.id
+  key           = "favicon.svg"
+  source        = "files/favicon.svg"
+  etag          = filemd5("files/favicon.svg")
+  content_type  = "text/html; charset=utf-8"
+  cache_control = "no-cache, no-store, must-revalidate"
+}
