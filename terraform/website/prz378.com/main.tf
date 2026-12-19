@@ -17,7 +17,7 @@ resource "aws_s3_object" "stylesheet" {
   key           = "styles.css"
   source        = "files/styles.css"
   etag          = filemd5("files/styles.css")
-  content_type  = "text/html; charset=utf-8"
+  content_type  = "text/css; charset=utf-8"
   cache_control = "no-cache, no-store, must-revalidate"
 }
 
@@ -26,6 +26,6 @@ resource "aws_s3_object" "icon" {
   key           = "favicon.svg"
   source        = "files/favicon.svg"
   etag          = filemd5("files/favicon.svg")
-  content_type  = "image/svg+xml; charset=utf-8"
+  content_type  = "image/svg+xml"
   cache_control = "no-cache, no-store, must-revalidate"
 }
