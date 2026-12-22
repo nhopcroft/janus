@@ -29,3 +29,12 @@ resource "aws_s3_object" "icon" {
   content_type  = "image/svg+xml"
   cache_control = "no-cache, no-store, must-revalidate"
 }
+
+resource "aws_s3_object" "map" {
+  bucket        = aws_s3_bucket.prz378.id
+  key           = "map.html"
+  source        = "files/map.html"
+  etag          = filemd5("files/map.html")
+  content_type  = "text/html; charset=utf-8"
+  cache_control = "no-cache, no-store, must-revalidate"
+}
