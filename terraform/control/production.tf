@@ -138,6 +138,15 @@ locals {
       branch      = "main"
       enabled      = true
     },
+    {
+      name         = "prz378-api"
+      description  = "api hosting for prz378.com"
+      project_root = "terraform/stacks/api"
+      id           = "prz378-api"
+      space        = spacelift_space.production.id
+      branch      = "main"
+      enabled      = true
+    },
   ]
 }
 
