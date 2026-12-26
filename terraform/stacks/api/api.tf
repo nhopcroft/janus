@@ -22,12 +22,6 @@ resource "aws_api_gateway_resource" "api_webhook" {
   path_part   = "webhook"
 }
 
-resource "aws_api_gateway_resource" "api_webhook" {
-  rest_api_id = aws_api_gateway_rest_api.api.id
-  parent_id   = aws_api_gateway_resource.api_webhook.id
-  path_part   = "github"
-}
-
 # method to handle all /incoming requests
 resource "aws_api_gateway_method" "api_webhook" {
   # checkov:skip=CKV_AWS_59:This will be addressed in a future PR
